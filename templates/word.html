@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#E30A17">
+<title>{{ p.title }} eş anlamlısı, anlamı - Eş Anlamlı Sözlük</title>
+<meta name="description" content="{{ p.title }} kelimesinin eş anlamlıları: {{ p.meanings[0].synonyms[:5] | join(', ') }}">
+<link rel="canonical" href="{{ site }}/es-anlamli/{{ slug }}/">
+<link rel="stylesheet" href="{{ base }}/style.css">
+</head>
+<body>
+<header class="header"><div class="header-in">
+  <a class="logo" href="{{ base }}/">{% include "_logo.html" %} Eş Anlamlı Sözlük</a>
+  <div class="search-wrap">{% include "_search.html" %}</div>
+</div></header>
+
+<main>
+  <h1 class="word">{{ p.title }}</h1>
+  {% for m in p.meanings %}
+  <section class="meaning">
+    <div class="type">{{ m.pos }}</div>
+    {% if m.definition %}<p class="def">{{ m.definition }}{% if m.word != p.title %} <span class="alt">({{ m.word }})</span>{% endif %}</p>{% endif %}
+    <p class="syns">
+      {% for s in m.synonyms %}
+        {% set target = word_slug(s) %}
+        {% set old = ' old' if is_archaic(s) else '' %}
+        {% if target %}<a class="syn{{ old }}" href="{{ base }}/es-anlamli/{{ target }}/">{{ s }}</a>{% else %}<span class="syn{{ old }}">{{ s }}</span>{% endif %}
+      {% endfor %}
+    </p>
+    {% if m.example %}<p class="ex">{{ m.example }}</p>{% endif %}
+  </section>
+  {% endfor %}
+</main>
+
+{% include "_footer.html" %}
+<script src="{{ base }}/search.js" data-base="{{ base }}"></script>
+</body>
+</html>

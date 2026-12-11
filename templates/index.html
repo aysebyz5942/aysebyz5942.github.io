@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#E30A17">
+<title>Türkçe Eş Anlamlı Kelimeler Sözlüğü</title>
+<meta name="description" content="Türkçe kelimelerin eş anlamlılarını bulun.">
+<link rel="canonical" href="{{ site }}/">
+<link rel="stylesheet" href="{{ base }}/style.css">
+</head>
+<body class="home">
+<section class="hero">
+  {% include "_logo.html" %}
+  <h1>Türkçe Eş Anlamlı Sözlük</h1>
+  <p>Bir kelime yazın, eş anlamlılarını bulun.</p>
+  <div class="search-wrap">{% include "_search.html" %}</div>
+</section>
+
+<main>
+  <section class="card" id="wotd-card">
+    <h2 class="card-title">Günün Kelimesi</h2>
+    <div id="wotd" hidden></div>
+  </section>
+
+  {% if popular %}
+  <section class="card">
+    <h2 class="card-title">Popüler kelimeler</h2>
+    <ol class="top5">
+      {% for w in popular %}
+      <li><a href="{{ base }}/es-anlamli/{{ w.s }}/">{{ w.w }}</a></li>
+      {% endfor %}
+    </ol>
+  </section>
+  {% endif %}
+</main>
+
+{% include "_footer.html" %}
+<script src="{{ base }}/search.js" data-base="{{ base }}"></script>
+<script src="{{ base }}/home.js" data-base="{{ base }}"></script>
+</body>
+</html>

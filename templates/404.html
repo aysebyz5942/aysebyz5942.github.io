@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#E30A17">
+<title>Sayfa bulunamadı</title>
+<link rel="stylesheet" href="{{ base }}/style.css">
+</head>
+<body>
+<header class="header"><div class="header-in">
+  <a class="logo" href="{{ base }}/">{% include "_logo.html" %} Eş Anlamlı Sözlük</a>
+  <div class="search-wrap">{% include "_search.html" %}</div>
+</div></header>
+<main>
+  <h1 class="word">Sayfa bulunamadı</h1>
+  <p>Aradığınız kelime sözlükte yok. Yukarıdan başka bir kelime deneyin.</p>
+</main>
+{% include "_footer.html" %}
+<script src="{{ base }}/search.js" data-base="{{ base }}"></script>
+</body>
+</html>
